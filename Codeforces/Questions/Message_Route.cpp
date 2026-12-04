@@ -1,29 +1,33 @@
 #include <bits/stdc++.h>
-#include <ext/pb_ds/assoc_container.hpp>
-#include <ext/pb_ds/tree_policy.hpp>
-using namespace __gnu_pbds;
 using namespace std;
-#define Oset tree<int, null_type, less<int>, rb_tree_tag, tree_order_statistics_node_update>
-#define Mset tree<pair<int,int>, null_type, less<pair<int,int>>, rb_tree_tag, tree_order_statistics_node_update>
-//Max heap
-template<class T> using pq = priority_queue<T>;
-//Min heap
-template<class T> using pqg = priority_queue<T, vector<T>, greater<T>>;
-#define lb                lower_bound
-#define ub                upper_bound
+// #include <ext/pb_ds/assoc_container.hpp>
+// #include <ext/pb_ds/tree_policy.hpp>
+// using namespace __gnu_pbds;
+// #define Oset tree<int, null_type, less<int>, rb_tree_tag, tree_order_statistics_node_update>
+// #define Mset tree<pair<int,int>, null_type, less<pair<int,int>>, rb_tree_tag, tree_order_statistics_node_update>
+// Max heap
+template <class T>
+using pq = priority_queue<T>;
+// Min heap
+template <class T>
+using pqg = priority_queue<T, vector<T>, greater<T>>;
+#define lb lower_bound
+#define ub upper_bound
 #define pii pair<int, int>
 #define all(x) (x).begin(), (x).end()
 #define rall(x) (x).rbegin(), (x).rend()
 #define ll long long
-#define endlf             "\n" << flush;
-#define yes               cout << "YES\n"
-#define no                cout << "NO\n"
+#define endlf "\n" << flush;
+#define yes cout << "YES\n"
+#define no cout << "NO\n"
 #define popcount(n) __builtin_popcountll(n)
 #define MSB(n) (63 - __builtin_clzll(n))
 #define LSB(n) __builtin_ctzll(n)
+#define yes cout << "YES\n"
+#define no cout << "NO\n"
 #define pb push_back /*Display gcd ncr lcm sieve firstnprime isprime  */
 const ll MOD = 1000000007;
-const ll M=998244353;
+const ll M = 998244353;
 #define PI 3.1415926535897932384626433832795
 long long gcd(long long a, long long b)
 {
@@ -56,30 +60,29 @@ void display(vector<ll> &nums)
     }
 }
 
-
 /* ================= DEBUG TEMPLATE ================= */
 
 #ifndef ONLINE_JUDGE
 
-#define debug(x) \
+#define debug(x)         \
     cerr << #x << " = "; \
-    _print(x); \
+    _print(x);           \
     cerr << '\n';
 
-#define debug2(x, y) \
-    cerr << #x << " = "; \
-    _print(x); \
+#define debug2(x, y)             \
+    cerr << #x << " = ";         \
+    _print(x);                   \
     cerr << ", " << #y << " = "; \
-    _print(y); \
+    _print(y);                   \
     cerr << '\n';
 
-#define debug3(x, y, z) \
-    cerr << #x << " = "; \
-    _print(x); \
+#define debug3(x, y, z)          \
+    cerr << #x << " = ";         \
+    _print(x);                   \
     cerr << ", " << #y << " = "; \
-    _print(y); \
+    _print(y);                   \
     cerr << ", " << #z << " = "; \
-    _print(z); \
+    _print(z);                   \
     cerr << '\n';
 
 /* ---------- Basic Types ---------- */
@@ -94,216 +97,345 @@ void _print(long double x) { cerr << x; }
 void _print(char x) { cerr << '\'' << x << '\''; }
 void _print(bool x) { cerr << (x ? "true" : "false"); }
 void _print(string x) { cerr << '"' << x << '"'; }
-void _print(const char* x) { cerr << '"' << x << '"'; }
+void _print(const char *x) { cerr << '"' << x << '"'; }
 
 /* ---------- Forward Declarations for Templates ---------- */
 
-template <class T, class V> void _print(const pair<T, V>& p);
-template <class T> void _print(const vector<T>& v);
-template <class T, size_t N> void _print(const array<T, N>& a);
-template <class T> void _print(const set<T>& s);
-template <class T> void _print(const multiset<T>& s);
-template <class T> void _print(const unordered_set<T>& s);
-template <class T> void _print(const unordered_multiset<T>& s);
-template <class T, class V> void _print(const map<T, V>& m);
-template <class T, class V> void _print(const multimap<T, V>& m);
-template <class T, class V> void _print(const unordered_map<T, V>& m);
-template <class T, class V> void _print(const unordered_multimap<T, V>& m);
-template <class T, class Container> void _print(stack<T, Container> s);
-template <class T, class Container> void _print(queue<T, Container> q);
-template <class T, class Container, class Compare> void _print(priority_queue<T, Container, Compare> pq);
-template <class T> void _print(const deque<T>& d);
-template <class T> void _print(const list<T>& l);
-template <class T> void _print(const forward_list<T>& l);
-template <size_t N> void _print(const bitset<N>& b);
-template <class... T> void _print(const tuple<T...>& t);
-template <class T> void _print(const optional<T>& x);
-template <class... T> void _print(const variant<T...>& v);
-template <class T, size_t N> void _print(const T (&a)[N]);
-template <typename T, typename... V> void _print(T t, V... v);
+template <class T, class V>
+void _print(const pair<T, V> &p);
+template <class T>
+void _print(const vector<T> &v);
+template <class T, size_t N>
+void _print(const array<T, N> &a);
+template <class T>
+void _print(const set<T> &s);
+template <class T>
+void _print(const multiset<T> &s);
+template <class T>
+void _print(const unordered_set<T> &s);
+template <class T>
+void _print(const unordered_multiset<T> &s);
+template <class T, class V>
+void _print(const map<T, V> &m);
+template <class T, class V>
+void _print(const multimap<T, V> &m);
+template <class T, class V>
+void _print(const unordered_map<T, V> &m);
+template <class T, class V>
+void _print(const unordered_multimap<T, V> &m);
+template <class T, class Container>
+void _print(stack<T, Container> s);
+template <class T, class Container>
+void _print(queue<T, Container> q);
+template <class T, class Container, class Compare>
+void _print(priority_queue<T, Container, Compare> pq);
+template <class T>
+void _print(const deque<T> &d);
+template <class T>
+void _print(const list<T> &l);
+template <class T>
+void _print(const forward_list<T> &l);
+template <size_t N>
+void _print(const bitset<N> &b);
+template <class... T>
+void _print(const tuple<T...> &t);
+template <class T>
+void _print(const optional<T> &x);
+template <class... T>
+void _print(const variant<T...> &v);
+template <class T, size_t N>
+void _print(const T (&a)[N]);
+template <typename T, typename... V>
+void _print(T t, V... v);
 
 /* ---------- Pair ---------- */
 template <class T, class V>
-void _print(const pair<T, V>& p) {
-    cerr << "{"; _print(p.first); cerr << ", "; _print(p.second); cerr << "}";
+void _print(const pair<T, V> &p)
+{
+    cerr << "{";
+    _print(p.first);
+    cerr << ", ";
+    _print(p.second);
+    cerr << "}";
 }
 
 /* ---------- Vector ---------- */
 template <class T>
-void _print(const vector<T>& v) {
+void _print(const vector<T> &v)
+{
     cerr << "[ ";
-    for (const auto& x : v) { _print(x); cerr << " "; }
+    for (const auto &x : v)
+    {
+        _print(x);
+        cerr << " ";
+    }
     cerr << "]";
 }
 
 /* ---------- Array ---------- */
 template <class T, size_t N>
-void _print(const array<T, N>& a) {
+void _print(const array<T, N> &a)
+{
     cerr << "[ ";
-    for (const auto& x : a) { _print(x); cerr << " "; }
+    for (const auto &x : a)
+    {
+        _print(x);
+        cerr << " ";
+    }
     cerr << "]";
 }
 
 /* ---------- Set ---------- */
 template <class T>
-void _print(const set<T>& s) {
+void _print(const set<T> &s)
+{
     cerr << "{ ";
-    for (const auto& x : s) { _print(x); cerr << " "; }
+    for (const auto &x : s)
+    {
+        _print(x);
+        cerr << " ";
+    }
     cerr << "}";
 }
 
 /* ---------- Multiset ---------- */
 template <class T>
-void _print(const multiset<T>& s) {
+void _print(const multiset<T> &s)
+{
     cerr << "{ ";
-    for (const auto& x : s) { _print(x); cerr << " "; }
+    for (const auto &x : s)
+    {
+        _print(x);
+        cerr << " ";
+    }
     cerr << "}";
 }
 
 /* ---------- Unordered Set ---------- */
 template <class T>
-void _print(const unordered_set<T>& s) {
+void _print(const unordered_set<T> &s)
+{
     cerr << "{ ";
-    for (const auto& x : s) { _print(x); cerr << " "; }
+    for (const auto &x : s)
+    {
+        _print(x);
+        cerr << " ";
+    }
     cerr << "}";
 }
 
 /* ---------- Unordered Multiset ---------- */
 template <class T>
-void _print(const unordered_multiset<T>& s) {
+void _print(const unordered_multiset<T> &s)
+{
     cerr << "{ ";
-    for (const auto& x : s) { _print(x); cerr << " "; }
+    for (const auto &x : s)
+    {
+        _print(x);
+        cerr << " ";
+    }
     cerr << "}";
 }
 
 /* ---------- Map ---------- */
 template <class T, class V>
-void _print(const map<T, V>& m) {
+void _print(const map<T, V> &m)
+{
     cerr << "{ ";
-    for (const auto& x : m) { _print(x); cerr << " "; }
+    for (const auto &x : m)
+    {
+        _print(x);
+        cerr << " ";
+    }
     cerr << "}";
 }
 
 /* ---------- Multimap ---------- */
 template <class T, class V>
-void _print(const multimap<T, V>& m) {
+void _print(const multimap<T, V> &m)
+{
     cerr << "{ ";
-    for (const auto& x : m) { _print(x); cerr << " "; }
+    for (const auto &x : m)
+    {
+        _print(x);
+        cerr << " ";
+    }
     cerr << "}";
 }
 
 /* ---------- Unordered Map ---------- */
 template <class T, class V>
-void _print(const unordered_map<T, V>& m) {
+void _print(const unordered_map<T, V> &m)
+{
     cerr << "{ ";
-    for (const auto& x : m) { _print(x); cerr << " "; }
+    for (const auto &x : m)
+    {
+        _print(x);
+        cerr << " ";
+    }
     cerr << "}";
 }
 
 /* ---------- Unordered Multimap ---------- */
 template <class T, class V>
-void _print(const unordered_multimap<T, V>& m) {
+void _print(const unordered_multimap<T, V> &m)
+{
     cerr << "{ ";
-    for (const auto& x : m) { _print(x); cerr << " "; }
+    for (const auto &x : m)
+    {
+        _print(x);
+        cerr << " ";
+    }
     cerr << "}";
 }
 
 /* ---------- Stack ---------- */
 template <class T, class Container>
-void _print(stack<T, Container> s) {
+void _print(stack<T, Container> s)
+{
     cerr << "[ ";
-    while (!s.empty()) { _print(s.top()); cerr << " "; s.pop(); }
+    while (!s.empty())
+    {
+        _print(s.top());
+        cerr << " ";
+        s.pop();
+    }
     cerr << "]";
 }
 
 /* ---------- Queue ---------- */
 template <class T, class Container>
-void _print(queue<T, Container> q) {
+void _print(queue<T, Container> q)
+{
     cerr << "[ ";
-    while (!q.empty()) { _print(q.front()); cerr << " "; q.pop(); }
+    while (!q.empty())
+    {
+        _print(q.front());
+        cerr << " ";
+        q.pop();
+    }
     cerr << "]";
 }
 
 /* ---------- Priority Queue ---------- */
 template <class T, class Container, class Compare>
-void _print(priority_queue<T, Container, Compare> pq) {
+void _print(priority_queue<T, Container, Compare> pq)
+{
     cerr << "[ ";
-    while (!pq.empty()) { _print(pq.top()); cerr << " "; pq.pop(); }
+    while (!pq.empty())
+    {
+        _print(pq.top());
+        cerr << " ";
+        pq.pop();
+    }
     cerr << "]";
 }
 
 /* ---------- Deque ---------- */
 template <class T>
-void _print(const deque<T>& d) {
+void _print(const deque<T> &d)
+{
     cerr << "[ ";
-    for (const auto& x : d) { _print(x); cerr << " "; }
+    for (const auto &x : d)
+    {
+        _print(x);
+        cerr << " ";
+    }
     cerr << "]";
 }
 
 /* ---------- List ---------- */
 template <class T>
-void _print(const list<T>& l) {
+void _print(const list<T> &l)
+{
     cerr << "[ ";
-    for (const auto& x : l) { _print(x); cerr << " "; }
+    for (const auto &x : l)
+    {
+        _print(x);
+        cerr << " ";
+    }
     cerr << "]";
 }
 
 /* ---------- Forward List ---------- */
 template <class T>
-void _print(const forward_list<T>& l) {
+void _print(const forward_list<T> &l)
+{
     cerr << "[ ";
-    for (const auto& x : l) { _print(x); cerr << " "; }
+    for (const auto &x : l)
+    {
+        _print(x);
+        cerr << " ";
+    }
     cerr << "]";
 }
 
 /* ---------- Bitset ---------- */
 template <size_t N>
-void _print(const bitset<N>& b) {
+void _print(const bitset<N> &b)
+{
     cerr << b;
 }
 
 /* ---------- Tuple ---------- */
 template <class Tuple, size_t... Is>
-void _print_tuple(const Tuple& t, index_sequence<Is...>) {
+void _print_tuple(const Tuple &t, index_sequence<Is...>)
+{
     cerr << "(";
     ((_print(get<Is>(t)), cerr << (Is + 1 == sizeof...(Is) ? "" : ", ")), ...);
     cerr << ")";
 }
 
 template <class... T>
-void _print(const tuple<T...>& t) {
+void _print(const tuple<T...> &t)
+{
     _print_tuple(t, index_sequence_for<T...>{});
 }
 
 /* ---------- Optional ---------- */
 template <class T>
-void _print(const optional<T>& x) {
-    if (x.has_value()) {
-        cerr << "optional("; _print(*x); cerr << ")";
-    } else {
+void _print(const optional<T> &x)
+{
+    if (x.has_value())
+    {
+        cerr << "optional(";
+        _print(*x);
+        cerr << ")";
+    }
+    else
+    {
         cerr << "nullopt";
     }
 }
 
 /* ---------- Variant ---------- */
 template <class... T>
-void _print(const variant<T...>& v) {
-    visit([](const auto& x) { _print(x); }, v);
+void _print(const variant<T...> &v)
+{
+    visit([](const auto &x)
+          { _print(x); }, v);
 }
 
 /* ---------- C-style Array ---------- */
 template <class T, size_t N>
-void _print(const T (&a)[N]) {
+void _print(const T (&a)[N])
+{
     cerr << "[ ";
-    for (size_t i = 0; i < N; i++) { _print(a[i]); cerr << " "; }
+    for (size_t i = 0; i < N; i++)
+    {
+        _print(a[i]);
+        cerr << " ";
+    }
     cerr << "]";
 }
 
 /* ---------- Multiple Arguments ---------- */
 template <typename T, typename... V>
-void _print(T t, V... v) {
+void _print(T t, V... v)
+{
     _print(t);
-    if constexpr (sizeof...(v) > 0) {
+    if constexpr (sizeof...(v) > 0)
+    {
         cerr << ", ";
         _print(v...);
     }
@@ -318,7 +450,6 @@ void _print(T t, V... v) {
 #endif
 
 /* ================================================== */
-
 
 vector<bool> sieve(int n)
 {
@@ -420,34 +551,83 @@ bool isPalindrome(string s)
 // ALWAYS USE cout << fixed << setprecision(value) <<NUMBER; WHILE OUTPUTTING FLOATS
 // const int max_n = 1e7 + 3;
 // int dp[max_n];
- 
+
 
 void solve()
 {
-    ll n;
-    cin >> n;
-    vector<ll> nums(n);
-    for (int i = 0; i < n; i++)
+    ll n, m;
+    cin >> n >> m;
+
+    vector<ll> adj[n];
+
+    for (int i = 0; i < m; i++)
     {
-        cin >> nums[i];
+        ll a, b;
+        cin >> a >> b;
+
+        a--, b--;
+
+        adj[a].pb(b);
+        adj[b].pb(a);
     }
-    
 
+    vector<ll> parent(n, -1);
 
-    
+    queue<ll> q;
+    q.push(0);
+    parent[0] = 0;
+
+    while (!q.empty())
+    {
+        ll u = q.front();
+        q.pop();
+
+        for (auto v : adj[u])
+        {
+            if (parent[v] == -1)
+            {
+                parent[v] = u;
+                q.push(v);
+            }
+        }
+    }
+
+    if (parent[n - 1] == -1)
+    {
+        cout << "IMPOSSIBLE\n";
+        return;
+    }
+
+    vector<ll> ans;
+
+    ll idx = n - 1;
+
+    while (idx != 0)
+    {
+        ans.push_back(idx + 1);
+        idx = parent[idx];
+    }
+
+    ans.push_back(1);
+
+    reverse(all(ans));
+
+    cout << ans.size() << '\n';
+    display(ans);
 }
+
 
 int main()
 {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
     // precompute(); /*when ncrmod*/
-    int t;
-    cin >> t;
-    while (t--)
-    {
-        solve();
-        cout << '\n';
-    }
+    // int t;
+    // cin >> t;
+    // while (t--)
+    // {
+    solve();
+    //     cout << '\n';
+    // }
     return 0;
 }
