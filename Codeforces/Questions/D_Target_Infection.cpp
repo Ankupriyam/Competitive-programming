@@ -555,10 +555,25 @@ void solve()
     ll n, m, k;
     cin >> n >> m >> k;
     vector<vector<ll>> nums(n,vector<ll>(2,0));
+    map<ll,ll>mp;
     for (int i = 0; i < n; i++)
     {
         cin >> nums[i][0];
         cin >> nums[i][1];
+        mp[nums[i][0]]++;
+        mp[nums[i][1]+1]--;
+    }
+    ll last=0;
+    for(auto &it:mp){
+        last+=it.second;
+        it.second=last;
+    }
+    ll x=-1;
+    if(k==0){
+        x=1e16;
+    }
+    for(auto &it:mp){
+        
     }
     
 
